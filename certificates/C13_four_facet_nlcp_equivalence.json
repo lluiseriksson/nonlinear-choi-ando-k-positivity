@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "case": "trX_X_plus_X2_n2",
+      "choi_psd": true,
+      "choi_rank": 2,
+      "expected": true,
+      "n": 2,
+      "polyhedral_cone": true
+    },
+    {
+      "case": "trX_X_minus_X2_n2",
+      "choi_psd": true,
+      "choi_rank": 2,
+      "expected": true,
+      "n": 2,
+      "polyhedral_cone": true
+    },
+    {
+      "case": "h_3half_n2_tight",
+      "choi_psd": true,
+      "choi_rank": 6,
+      "expected": true,
+      "n": 2,
+      "polyhedral_cone": true
+    },
+    {
+      "case": "h_below_n2_fail",
+      "choi_psd": false,
+      "choi_rank": 6,
+      "expected": false,
+      "n": 2,
+      "polyhedral_cone": false
+    },
+    {
+      "case": "p_half_n2_tight",
+      "choi_psd": true,
+      "choi_rank": 6,
+      "expected": true,
+      "n": 2,
+      "polyhedral_cone": true
+    },
+    {
+      "case": "p_quarter_n2_fail",
+      "choi_psd": false,
+      "choi_rank": 6,
+      "expected": false,
+      "n": 2,
+      "polyhedral_cone": false
+    },
+    {
+      "case": "p_one_n3_tight",
+      "choi_psd": true,
+      "choi_rank": 24,
+      "expected": true,
+      "n": 3,
+      "polyhedral_cone": true
+    },
+    {
+      "case": "f2_viol_n3_fail",
+      "choi_psd": false,
+      "choi_rank": 18,
+      "expected": false,
+      "n": 3,
+      "polyhedral_cone": false
+    }
+  ],
+  "certificate_id": "C13",
+  "title": "Exact 4-Facet Nonlinear Choi-Jamiolkowski Equivalence Audit Across n=2,3",
+  "verified": true
+}

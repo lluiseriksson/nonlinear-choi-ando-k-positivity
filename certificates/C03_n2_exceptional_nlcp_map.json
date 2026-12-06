@@ -1,0 +1,14 @@
+{
+  "certificate_id": "C03",
+  "coeffs": {
+    "alpha": "1",
+    "beta": "2",
+    "delta": "0",
+    "gamma": "2"
+  },
+  "n2_choi_psd": true,
+  "n2_choi_rank": 6,
+  "n3_choi_psd": false,
+  "title": "Exact n=2 Cayley-Hamilton Exceptionality: NL-CP at n=2 with alpha-beta=-1, Indefinite at n=3",
+  "verified": true
+}

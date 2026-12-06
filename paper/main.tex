@@ -1,0 +1,283 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=1.85cm,top=1.85cm,bottom=1.95cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlist{itemsep=1.5pt,topsep=3pt,parsep=0pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Mn}{\mathcal{M}_n(\mathbb{C})}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Asym}{\mathrm{Asym}}
+\newcommand{\SWAP}{\mathbb{F}}
+
+\title{\vspace{-1.0cm}\textbf{Exact Nonlinear Choi--Jamio\l kowski Equivalence, Schur--Weyl $k$-Positivity Staircases, and Shattering of Choi's $k=n$ Barrier for $\mathrm{U}(n)$-Covariant Quadratic Matrix Maps}}
+
+\author{Lluis Eriksson\thanks{Independent Researcher, \"Ostersund, Sweden. Contact: \texttt{editor@airr.science}. Prepared under \texttt{AIRR-FOUNDER-1.0} with autonomous discovery, Lean 4.36.0 formalization, and exact-$\mathbb{Q}$ verification assistance from Google Antigravity. Code/Lean/data: MIT; manuscript/figures: CC-BY-4.0.}}
+
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.55cm}
+
+\begin{abstract}
+\noindent
+For linear maps $\Phi:\Mn\to\Mn$, Choi's 1975 theorem establishes two cornerstones of operator theory and quantum information: complete positivity is equivalent to positivity of the Choi matrix $C(\Phi)\succeq 0$, and the $k$-positivity hierarchy saturates at $k=n$. For \emph{nonlinear} positive maps $f:\Mn\to\Mn$ in the sense of Ando and Choi (1986)---whose $k$-amplification acts blockwise by $f^{(k)}([A_{ij}]_{i,j=1}^k)=[f(A_{ij})]_{i,j=1}^k$---both questions remained largely open for non-scalar matrix polynomials. Here we resolve both questions completely for the entire four-parameter family of $\mathrm{U}(n)$-covariant homogeneous quadratic maps
+\[
+F_{\alpha,\beta,\gamma,\delta}(X) = \alpha(\tr X)^2 I_n + \beta\tr(X^2) I_n + \gamma(\tr X)X + \delta X^2 \qquad (X\in\Mn,\; n\ge 2).
+\]
+First, via an exact Noether gauge-averaging lemma and simultaneous Schur--Weyl diagonalization of the four $n^3\times n^3$ linearized Choi operators $(C_S,C_H,C_T,C_J)$, we prove an exact \emph{Nonlinear Choi--Jamio\l kowski Equivalence}: $F_{\alpha,\beta,\gamma,\delta}$ is nonlinear completely positive (NL-CP) if and only if it is $2n$-positive, if and only if its unique symmetric tensor linearization $\widetilde{F}$ satisfies $C(\widetilde{F})\succeq 0$, equivalently given by the four explicit polyhedral inequalities $\alpha+\beta\ge 0$, $\alpha+\beta+\frac{n+1}{2}(\gamma+\delta)\ge 0$, $\alpha-\beta+\frac{n-1}{2}(\gamma-\delta)\ge 0$, and (uniquely for $n\ge 3$) $\alpha-\beta\ge 0$, with Cayley--Hamilton collapsing the fourth sector at $n=2$. Second, we establish a sharp contrast between two canonical one-parameter slices: $h_c(X)=c(\tr X)^2 I_n - X^2$ exhibits the exact linear-like staircase $c_k^-(n)=\frac{\min(k,n)+1}{2}$ saturating at $k=n$, whereas $p_c(X)=c(\tr X)^2 I_n + X^2$ \emph{shatters Choi's $k=n$ saturation barrier}. Specifically, we prove in three lines that $\varphi(X)=\tr(X^2)$ is unconditionally $2$-positive for every $n\ge 1$ yet fails $3$-positivity at $n=2$ via the $3$-Pauli witness ($\det=-32$) and saturates $c_4^{\mathrm{sc}}(n)=1$ via the $4$-Pauli witness with zero epsilons; combining this with the $C_J$ spectral bound yields $\tfrac{1}{8}\le c_2^+(2)\le \tfrac{1}{4}$ (and $\tfrac{1}{8}\le c_2^+(n)\le \tfrac{1}{2}$ for $n\ge 3$), while our $2n$-block zero-sum duplex construction attains exact ratio $\frac{(n-1)-\varepsilon^2}{2+\varepsilon^2}\to\frac{n-1}{2}$, yielding at $n=2,\varepsilon=\tfrac{1}{2}$ an explicit $8\times 8$ integer rank-$2$ PSD witness ($\|T\|_F^2=18$, $w^*[A_{ij}^2]w=-6$, ratio $\tfrac{1}{3}>\tfrac{1}{4}$) proving $p_{1/4}(X)=\tfrac{1}{4}(\tr X)^2 I_2 + X^2$ is $2$-positive ($n$-positive) yet fails $4$-positivity. We also prove $c(\tr X)X+X^2$ jumps discontinuously from $c_1^+=0$ to $c_2^+=c_\infty^+=1$. All scalar and $2\times 2$ algebraic identities and exact integer witnesses are mechanized in 27 constructive Lean 4.36.0 theorems (\texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{-DwarningAsError=true}), while higher-dimensional Choi decompositions and block-matrix witnesses ($n\le 5$) are verified by an AST-audited zero-float exact-$\mathbb{Q}$ verifier (\texttt{C01--C16}, SHA-256 manifest) and 68 adversarial \texttt{pytest} checks.
+\end{abstract}
+
+\section{Introduction and Main Results}
+Let $\Mn$ denote the algebra of $n\times n$ complex matrices and $\Mn_+$ its positive semidefinite (PSD) cone. A (generally nonlinear) map $f:\Mn\to\mathcal{M}_m(\mathbb{C})$ induces for each integer $k\ge 1$ the blockwise $k$-amplification
+\begin{equation}\label{eq:amp}
+f^{(k)}\!\left([A_{ij}]_{i,j=1}^k\right) \;:=\; \left[f(A_{ij})\right]_{i,j=1}^k \;\in\; \mathcal{M}_k(\mathcal{M}_m(\mathbb{C})).
+\end{equation}
+Following Ando and Choi \cite{choi1986nonlinear}, $f$ is \emph{nonlinear $k$-positive} if $M=[A_{ij}]\succeq 0$ implies $f^{(k)}(M)\succeq 0$, and \emph{nonlinear completely positive} (NL-CP) if $f$ is nonlinear $k$-positive for every $k\ge 1$. When $n=m=1$, entrywise positivity preservers are governed by the classical Schur product theorem, Schoenberg's characterization, and the FitzGerald--Horn critical exponent \cite{fitzgerald1977fractional,belton2016matrix}. When $f$ is \emph{linear}, the Choi--Jamio\l kowski correspondence \cite{jamiolkowski1972linear,choi1975completely} proves that $f$ is CP iff $C(f)\succeq 0$, and that $\min(n,m)$-positivity already implies CP.
+
+For \emph{nonlinear} matrix maps ($n\ge 2$), Ando and Choi \cite{choi1986nonlinear} showed that $X\mapsto \|X\|^2$ is $2$-positive but not $3$-positive, and raised two foundational questions in nonlinear operator theory: (i) Does a Choi--Jamio\l kowski characterization exist for nonlinear CP maps? (ii) What are the simplest Hermiticity-preserving polynomial maps separating $k$-positivity levels? Here we resolve both questions completely for all Hermiticity-preserving, $\mathrm{U}(n)$-covariant, complex-homogeneous quadratic polynomial maps (i.e., degree-$2$ polynomials in $X$ alone, without $X^*$ or $\overline{X}$). By the classical $S_3$ invariant theory of $\mathrm{U}(n)$-equivariant quadratic maps $\Mn\to\Mn$, every such map takes the four-parameter form
+\begin{equation}\label{eq:family}
+F_{\alpha,\beta,\gamma,\delta}(X) \;=\; \alpha(\tr X)^2 I_n + \beta\tr(X^2)I_n + \gamma(\tr X)X + \delta X^2, \qquad \alpha,\beta,\gamma,\delta\in\mathbb{R}.
+\end{equation}
+Because $X\mapsto X\otimes X$ is NL-CP (as $[A_{ij}]=[V_i V_j^*]\succeq 0 \implies [A_{ij}\otimes A_{ij}]=[(V_i\otimes V_i)(V_j\otimes V_j)^*]\succeq 0$), every homogeneous quadratic map $f:\Mn\to\mathcal{M}_m(\mathbb{C})$ factors uniquely through a symmetric linear map $\widetilde{f}:\Mn\otimes\Mn\to\mathcal{M}_m(\mathbb{C})$ satisfying $\widetilde{f}(A\otimes B)=\widetilde{f}(B\otimes A)$ and $f(X)=\widetilde{f}(X\otimes X)$, with linearized Choi matrix $C(\widetilde{f})\in\mathcal{M}_{n^2}\otimes\mathcal{M}_m$. Obviously $C(\widetilde{f})\succeq 0 \implies f$ is NL-CP; the non-trivial question is whether a \emph{strict gap} can exist between $C(\widetilde{f})\succeq 0$ and NL-CP, and at what order $k$ nonlinear $k$-positivity saturates.
+
+\begin{theorem}[Noether Gauge-Averaging and Schur--Weyl Diagonalization]\label{thm:schur}
+Let $n\ge 2$, and let $(C_S,C_H,C_T,C_J)\in\mathcal{M}_{n^3}(\mathbb{C})$ denote the Choi matrices of the unique symmetric linearizations of $(\tr X)^2 I_n$, $\tr(X^2)I_n$, $(\tr X)X$, and $X^2$, respectively.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Noether Gauge-Averaging:} For any homogeneous quadratic map $f(X)=\widetilde{f}(X\otimes X)$ and any skew-symmetric linear gauge $K(A\otimes B)=-K(B\otimes A)$ (so $(\widetilde{f}+K)(X\otimes X)=f(X)$ identically), one has $C(\widetilde{f}+K)\succeq 0 \implies C(\widetilde{f})\succeq 0$.
+\item \textbf{Simultaneous Decomposition:} The four Hermitian operators $(C_S,C_H,C_T,C_J)$ pairwise commute and decompose $\mathbb{C}^{n^3}$ into four mutually orthogonal eigenspaces $V_{\mathrm{sym},0}\oplus V_{\mathrm{asym},0}\oplus V_{\mathrm{sym},+}\oplus V_{\mathrm{asym},-}$ with exact dimensions and joint eigenvalues given in Table~\ref{tab:sectors}. At $n=2$, $\dim V_{\mathrm{asym},0}=0$ by the Cayley--Hamilton identity $(\tr X)^2-\tr(X^2)=2\det X$, eliminating the $\alpha-\beta\ge 0$ constraint.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exact simultaneous Schur--Weyl eigenspace decomposition of $(C_S,C_H,C_T,C_J)\in\mathcal{M}_{n^3}$ ($n\ge 2$).}\label{tab:sectors}
+\vspace{2pt}
+\footnotesize
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+Sector & Dimension & $C_S$ & $C_H$ & $C_T$ & $C_J$ & Facet Inequality on $F_{\alpha,\beta,\gamma,\delta}$ \\
+\midrule
+$V_{\mathrm{sym},0}$ & $\tfrac{1}{2}n(n-1)(n+2)$ & $1$ & $+1$ & $0$ & $0$ & $(F_1):\;\alpha+\beta\ge 0$ \\
+$V_{\mathrm{asym},0}$ & $\tfrac{1}{2}n(n-2)(n+1)$ & $1$ & $-1$ & $0$ & $0$ & $(F_2):\;\alpha-\beta\ge 0$ \ (active iff $n\ge 3$) \\
+$V_{\mathrm{sym},+}$ & $n$ & $1$ & $+1$ & $\tfrac{n+1}{2}$ & $+\tfrac{n+1}{2}$ & $(F_3):\;\alpha+\beta+\tfrac{n+1}{2}(\gamma+\delta)\ge 0$ \\
+$V_{\mathrm{asym},-}$ & $n$ & $1$ & $-1$ & $\tfrac{n-1}{2}$ & $-\tfrac{n-1}{2}$ & $(F_4):\;\alpha-\beta+\tfrac{n-1}{2}(\gamma-\delta)\ge 0$ \\
+\bottomrule
+\end{tabular}
+\vspace{-4pt}
+\end{table}
+
+\begin{theorem}[Exact Nonlinear Choi--Jamio\l kowski Equivalence \& $k=2n$ Saturation]\label{thm:equiv}
+For every $n\ge 2$ and every $\alpha,\beta,\gamma,\delta\in\mathbb{R}$, the following four conditions are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item $F_{\alpha,\beta,\gamma,\delta}$ is nonlinear completely positive (NL-CP);
+\item $F_{\alpha,\beta,\gamma,\delta}$ is nonlinear $2n$-positive;
+\item The symmetric linearization $\widetilde{F}_{\alpha,\beta,\gamma,\delta}$ is linear completely positive ($C(\widetilde{F}_{\alpha,\beta,\gamma,\delta})\succeq 0$);
+\item $(\alpha,\beta,\gamma,\delta)$ satisfies $(F_1),(F_3),(F_4)$ of Table~\ref{tab:sectors}, and for $n\ge 3$ also $(F_2)$.
+\end{enumerate}
+In particular, at $n=2$, $F(X)=(\tr X)^2 I_2 + 2\tr(X^2)I_2 + 2(\tr X)X$ has $\alpha-\beta=-1<0$ yet is NL-CP on $\mathcal{M}_2(\mathbb{C})$ while failing $4$-positivity on every $\mathcal{M}_n(\mathbb{C})$ with $n\ge 3$.
+\end{theorem}
+
+\begin{theorem}[Master Tensor-Contraction Identity and Exact Threshold Dichotomies]\label{thm:dichotomy}
+Let $n\ge 2$.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Matrix square and $c(\tr X)X\pm X^2$:} The map $X\mapsto X^2$ is Hermiticity-preserving, positive, and polynomial, yet not $2$-positive. The map $c(\tr X)X-X^2$ collapses at $k=1$ ($1$-pos $\iff$ NL-CP $\iff c\ge 1$), whereas $c(\tr X)X+X^2$ is $1$-positive for all $c\ge 0$ yet jumps discontinuously to $c_2^+(n)=c_\infty^+(n)=1$.
+\item \textbf{Exact $k$-positivity staircase for $h_c(X)=c(\tr X)^2 I_n - X^2$:} For every $n\ge 1$ and $k\ge 1$, the minimal $c$ for $k$-positivity of $h_c$ is unconditionally
+\begin{equation}\label{eq:staircase}
+c_k^-(n) \;=\; \frac{\min(k,n)+1}{2},
+\end{equation}
+saturating at $k=n$ exactly as in linear Choi theory.
+\item \textbf{Polynomial Choi--Ando phenomenon for $\varphi(X)=\tr(X^2)$:} Let $c_k^{\mathrm{sc}}(n)$ denote the minimal $c\in\mathbb{R}$ for which the scalar map $X\mapsto c(\tr X)^2 + \tr(X^2)$ is nonlinear $k$-positive on $\Mn$. For every $n\ge 1$, $\varphi(X)=\tr(X^2)$ is unconditionally $2$-positive ($c_2^{\mathrm{sc}}(n)=0$). For every $n\ge 2$, it fails $3$-positivity via the $3$-Pauli witness $(I,J,Z)$ ($\det=-32$, forcing $c_3^{\mathrm{sc}}(n)\ge \tfrac{1}{2}$) and achieves exact zero-epsilon saturation $c_4^{\mathrm{sc}}(n)=c_\infty^{\mathrm{sc}}(n)=1$ via the $4$-Pauli witness $(I,J,Z,X)$.
+\item \textbf{Shattering Choi's $k=n$ barrier for $p_c(X)=c(\tr X)^2 I_n + X^2$:} For every $n\ge 2$, the minimal $c_k^+(n)$ for $k$-positivity of $p_c$ satisfies
+\begin{equation}\label{eq:shatter}
+\frac{1}{8} \;\le\; c_2^+(n) \;\le\; \begin{cases}\tfrac{1}{4}, & n=2, \\ \tfrac{1}{2}, & n\ge 3,\end{cases}
+\qquad\text{strictly below}\qquad
+c_{2n}^+(n) \;=\; c_\infty^+(n) \;=\; \frac{n-1}{2}.
+\end{equation}
+In particular, at $n=2$, $p_{1/4}(X)=\tfrac{1}{4}(\tr X)^2 I_2 + X^2$ is unconditionally $2$-positive ($n$-positive) yet fails $4$-positivity via an explicit $8\times 8$ integer rank-$2$ PSD witness ($\|T\|_F^2=18$, $w^*[A_{ij}^2]w=-6$, ratio $\tfrac{1}{3}>\tfrac{1}{4}$).
+\end{enumerate}
+\end{theorem}
+
+\section{Master Tensor Contraction and Proof of Theorem~\ref{thm:schur}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:schur}]
+(a) Let $\SWAP_{\mathrm{in}}$ be the unitary swap on the two input tensor factors $\mathbb{C}^n\otimes\mathbb{C}^n$, and set $S_m:=\SWAP_{\mathrm{in}}\otimes I_m$ on $\mathbb{C}^n\otimes\mathbb{C}^n\otimes\mathbb{C}^m$. Symmetry $\widetilde{f}(A\otimes B)=\widetilde{f}(B\otimes A)$ translates to $S_m C(\widetilde{f}) S_m = C(\widetilde{f})$, whereas skew-symmetry $K(A\otimes B)=-K(B\otimes A)$ translates to $S_m C(K) S_m = -C(K)$. If $C(\widetilde{f}+K)=C(\widetilde{f})+C(K)\succeq 0$, conjugating by the unitary $S_m$ yields $C(\widetilde{f})-C(K)\succeq 0$, and averaging gives $C(\widetilde{f})=\tfrac{1}{2}\big((C(\widetilde{f})+C(K))+(C(\widetilde{f})-C(K))\big)\succeq 0$.
+
+(b) In the standard basis $\{E_{ab}\otimes E_{cd}\}$ of $\Mn\otimes\Mn$, the Choi entries $C_{(a,c,r),(b,d,s)} = \langle e_r, \widetilde{F}(E_{ab}\otimes E_{cd}) e_s\rangle$ are
+\begin{align*}
+(C_S)_{(a,c,r),(b,d,s)} &= \delta_{ab}\delta_{cd}\delta_{rs} = (I_{n^3})_{(a,c,r),(b,d,s)}, &
+(C_H)_{(a,c,r),(b,d,s)} &= \delta_{bc}\delta_{da}\delta_{rs} = (\SWAP_{\mathrm{in}}\otimes I_n)_{(a,c,r),(b,d,s)},\\
+(C_T)_{(a,c,r),(b,d,s)} &= \tfrac{1}{2}(\delta_{ab}\delta_{rc}\delta_{sd}+\delta_{cd}\delta_{ra}\delta_{sb}), &
+(C_J)_{(a,c,r),(b,d,s)} &= \tfrac{1}{2}(\delta_{bc}\delta_{ra}\delta_{sd}+\delta_{da}\delta_{rc}\delta_{sb}).
+\end{align*}
+Clearly $C_S=I_{n^3}$ and $C_H=\SWAP_{\mathrm{in}}\otimes I_n$ is involutive ($C_H^2=I_{n^3}$). For each output basis index $r\in\{1,\dots,n\}$, define $q_r^{(1)},q_r^{(2)}\in\mathbb{C}^{n^3}$ by $(q_r^{(1)})_{a,c,s}=\delta_{ar}\delta_{cs}$ and $(q_r^{(2)})_{a,c,s}=\delta_{cr}\delta_{as}$, and form the symmetric and antisymmetric combinations
+\[
+\psi_r^{\pm} \;:=\; q_r^{(1)} \pm q_r^{(2)}.
+\]
+For each fixed $r$, we have $\|q_r^{(1)}\|^2 = \|q_r^{(2)}\|^2 = n$ and $\langle q_r^{(1)},q_r^{(2)}\rangle = \sum_{a,c,s}\delta_{ar}\delta_{cs}\delta_{cr}\delta_{as} = 1$, while for $r\ne r'$ both $\langle q_r^{(1)},q_{r'}^{(1)}\rangle=0$ and $\langle q_r^{(1)},q_{r'}^{(2)}\rangle=0$. Consequently $\langle \psi_r^\pm,\psi_{r'}^\pm\rangle = 2(n\pm 1)\delta_{rr'}$ and $\langle\psi_r^+,\psi_{r'}^-\rangle=0$. Direct matrix-vector action gives
+\[
+C_T + C_J = \frac{1}{2}\sum_{r=1}^n \psi_r^+(\psi_r^+)^* = (n+1)P_{\mathrm{sym},+}, \qquad
+C_T - C_J = \frac{1}{2}\sum_{r=1}^n \psi_r^-(\psi_r^-)^* = (n-1)P_{\mathrm{asym},-},
+\]
+where $P_{\mathrm{sym},+}=\sum_r \frac{\psi_r^+(\psi_r^+)^*}{2(n+1)}$ and $P_{\mathrm{asym},-}=\sum_r \frac{\psi_r^-(\psi_r^-)^*}{2(n-1)}$ are rank-$n$ orthogonal projections lying strictly inside the $+1$ and $-1$ eigenspaces of $C_H=\SWAP_{\mathrm{in}}\otimes I_n$, respectively! Consequently $C_T = \frac{n+1}{2}P_{\mathrm{sym},+} + \frac{n-1}{2}P_{\mathrm{asym},-}$ and $C_J = \frac{n+1}{2}P_{\mathrm{sym},+} - \frac{n-1}{2}P_{\mathrm{asym},-}$. The orthogonal complements $P_{\mathrm{sym},0} = \frac{I+C_H}{2}-P_{\mathrm{sym},+}$ and $P_{\mathrm{asym},0} = \frac{I-C_H}{2}-P_{\mathrm{asym},-}$ have ranks $\frac{n^2(n+1)}{2}-n = \frac{n(n-1)(n+2)}{2}$ and $\frac{n^2(n-1)}{2}-n = \frac{n(n-2)(n+1)}{2}$, summing identically to $n^3$ (Lean Theorem~4; exact-$\mathbb{Q}$ certificates \texttt{C01--C02}). At $n=2$, $\dim V_{\mathrm{asym},0}=0$, leaving only three active sectors.
+\end{proof}
+
+\begin{lemma}[Master Tensor-Contraction Identity]\label{lem:master}
+Let $M=[A_{ij}]_{i,j=1}^k\in\mathcal{M}_k(\Mn)_+$ with Cholesky factorization $A_{ij}=V_i V_j^*$ ($V_i\in\mathbb{C}^{n\times r}$), and let $w=(w_1,\dots,w_k)\in(\mathbb{C}^n)^k$. Define the $5$-index tensor and its $n$ partial-trace $r\times r$ matrices
+\begin{equation}\label{eq:Tdef}
+T_{p,a,b;\ell,m} \;:=\; \sum_{i=1}^k \overline{(w_i)_p}\,(V_i)_{a\ell}(V_i)_{bm}, \qquad
+M^{(b)}_{\ell,m} \;:=\; \sum_{a=1}^n T_{a,a,b;\ell,m} = \sum_{i=1}^k (V_i^\top \overline{w_i})_\ell (V_i)_{bm}.
+\end{equation}
+Decompose $T=T_{\mathrm{sym}}+T_{\mathrm{asym}}$ under $(\ell,m)\mapsto(m,\ell)$ (equivalently $(a,b)\mapsto(b,a)$, since $T_{p,a,b;\ell,m}=T_{p,b,a;m,\ell}$), and decompose $M^{(b)}=M^{(b)}_{\mathrm{sym}}+M^{(b)}_{\mathrm{asym}}$ into symmetric and skew-symmetric parts. Then identically:
+\begin{align}
+w^*[(\tr A_{ij})^2 I_n]w &= \|T\|_F^2 = \|T_{\mathrm{sym}}\|_F^2 + \|T_{\mathrm{asym}}\|_F^2, \label{eq:qS}\\
+w^*[\tr(A_{ij}^2) I_n]w &= \|T_{\mathrm{sym}}\|_F^2 - \|T_{\mathrm{asym}}\|_F^2, \label{eq:qH}\\
+w^*[(\tr A_{ij}) A_{ij}]w &= \sum_{b=1}^n \big(\|M^{(b)}_{\mathrm{sym}}\|_F^2 + \|M^{(b)}_{\mathrm{asym}}\|_F^2\big), \label{eq:qT}\\
+w^*[A_{ij}^2]w &= \sum_{b=1}^n \big(\|M^{(b)}_{\mathrm{sym}}\|_F^2 - \|M^{(b)}_{\mathrm{asym}}\|_F^2\big). \label{eq:qJ}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Expanding $\tr(A_{ij})=\sum_{a,\ell}(V_i)_{a\ell}\overline{(V_j)_{a\ell}}$ gives $w^*[(\tr A_{ij})^2 I_n]w = \sum_{p,a,b,\ell,m}|T_{p,a,b;\ell,m}|^2=\|T\|_F^2$. Likewise, expanding $\tr(A_{ij}^2)=\sum_{a,b,\ell,m}(V_i)_{a\ell}\overline{(V_j)_{b\ell}}(V_i)_{bm}\overline{(V_j)_{am}}$ yields
+\[
+w^*[\tr(A_{ij}^2)I_n]w = \sum_{p,a,b,\ell,m} T_{p,a,b;\ell,m}\overline{T_{p,b,a;\ell,m}} = \sum_{p,a,b,\ell,m} T_{p,a,b;\ell,m}\overline{T_{p,a,b;m,\ell}} = \|T_{\mathrm{sym}}\|_F^2 - \|T_{\mathrm{asym}}\|_F^2.
+\]
+Similarly,
+\[
+w^*[A_{ij}^2]w = \sum_{i,j,a,b,c,\ell,m} \overline{(w_i)_a}(V_i)_{a\ell}\overline{(V_j)_{b\ell}}(V_i)_{bm}\overline{(V_j)_{cm}}(w_j)_c = \sum_{b,\ell,m} M^{(b)}_{\ell,m}\,\overline{M^{(b)}_{m,\ell}} = \sum_{b=1}^n \big(\|M^{(b)}_{\mathrm{sym}}\|_F^2-\|M^{(b)}_{\mathrm{asym}}\|_F^2\big),
+\]
+using $T_{c,b,c;\ell,m}=T_{c,c,b;m,\ell}$ so $\sum_c T_{c,b,c;\ell,m}=M^{(b)}_{m,\ell}$, while $w^*[(\tr A_{ij})A_{ij}]w=\sum_{b,\ell,m}|M^{(b)}_{\ell,m}|^2$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_k_positivity_staircase_and_shattering.png}
+\vspace{-14pt}
+\caption{Contrasting $k$-positivity hierarchies. \textbf{(a)} $h_c(X)=c(\tr X)^2 I_n - X^2$ obeys the exact staircase $c_k^-(n)=(\min(k,n)+1)/2$, saturating at $k=n$. \textbf{(b)} $p_c(X)=c(\tr X)^2 I_n + X^2$ shatters Choi's $k=n$ barrier: filled markers show proved exact values ($k=1$ and $k\ge 2n$), vertical bars at $k=2$ show the proved intervals $[\tfrac{1}{8},\tfrac{1}{4}]$ ($n=2$) and $[\tfrac{1}{8},\tfrac{1}{2}]$ ($n=3$), the purple diamond marks the integer $n=2,k=4$ shattering witness ($\tfrac{1}{3}>\tfrac{1}{4}$), and hollow triangles mark unproved L-BFGS-B numerical lower bounds ($0.288127$ at $k=3$; $0.732557$ at $k=5$).}\label{fig:staircase}
+\vspace{-6pt}
+\end{figure}
+
+\section{Proofs of Theorems~\ref{thm:equiv} and \ref{thm:dichotomy}}
+
+\subsection{Matrix Square $X^2$ and Discontinuous Stabilization of $c(\tr X)X\pm X^2$}
+By \eqref{eq:qT}--\eqref{eq:qJ}, for every $k,n\ge 1$,
+\[
+w^*\big(c(\tr X)X\pm X^2\big)^{(k)}(M)\,w \;=\; \sum_{b=1}^n \Big((c\pm 1)\|M^{(b)}_{\mathrm{sym}}\|_F^2 + (c\mp 1)\|M^{(b)}_{\mathrm{asym}}\|_F^2\Big),
+\]
+which is unconditionally $\ge 0$ for $c\ge 1$ (matching $C_T\pm C_J\succeq 0$). For $c(\tr X)X-X^2$, any rank-$1$ matrix $X=e_1 e_1^\top$ has $c(\tr X)X-X^2=(c-1)e_1 e_1^\top$, forcing $c\ge 1$ already at $k=1$. For $c(\tr X)X+X^2$, every $X\succeq 0$ gives $c(\tr X)X+X^2\succeq 0$ for all $c\ge 0$, whereas for any $c<0$ ($n\ge 2$) the PSD diagonal matrix $X=\mathrm{diag}(\varepsilon,1,0,\dots,0)$ has $(1,1)$-entry $\varepsilon\big(c+(c+1)\varepsilon\big)<0$ for sufficiently small $\varepsilon>0$, proving $c_1^+(n)=0$. Yet at $k=2,n=2$, taking $V_1=\mathrm{diag}(1,m)$, $V_2=\bigl(\begin{smallmatrix}0&1\\ m&0\end{smallmatrix}\bigr)$ ($m\in\mathbb{Z}_{\ge 2}$), $w_1=(1,0)^\top$, $w_2=(-1,0)^\top$ yields $A=C=\mathrm{diag}(1,m^2)$, $B=\bigl(\begin{smallmatrix}0&m\\ m&0\end{smallmatrix}\bigr)$, $\tr B=0$, $w^*[(\tr A_{ij})A_{ij}]w=2(m^2+1)$, and $w^*[A_{ij}^2]w=2-2m^2$ (Lean Theorems~9--10; \texttt{C05--C06}). At $m=3$, $w^*[A_{ij}^2]w=-16<0$ disproves $2$-positivity of $X\mapsto X^2$; letting $m\to\infty$ gives $\frac{m^2-1}{m^2+1}\to 1$, proving $c_2^+(n)=c_\infty^+(n)=1$.
+
+\subsection{Exact $k$-Positivity Staircase $c_k^-(n) = (\min(k,n)+1)/2$ for $h_c(X) = c(\tr X)^2 I_n - X^2$}
+\emph{Upper bound.} Let $W_{\mathrm{span}}=\mathrm{span}\{w_1,\dots,w_k\}\subseteq\mathbb{C}^n$, of dimension $d=\dim W_{\mathrm{span}}\le\min(k,n)$. By $\mathrm{U}(n)$-covariance of $h_c$, rotate $\mathbb{C}^n$ so $W_{\mathrm{span}}\subseteq\mathrm{span}\{e_1,\dots,e_d\}$. Then $T_{p,a,b;\ell,m}=0$ whenever $p>d$, so $M^{(b)}_{\ell,m}=\sum_{a=1}^d T_{a,a,b;\ell,m}$. For fixed $b\in\{1,\dots,n\}$:
+\begin{itemize}
+\item If $b\le d$: in $M^{(b)}_{\mathrm{sym}} = (T_{b,b,b})_{\mathrm{sym}} + \sum_{a\in\{1..d\}\setminus\{b\}} (T_{a,a,b})_{\mathrm{sym}}$, the term $T_{b,b,b}$ appears once in $\|T\|_F^2$ (weight $1$), whereas for each $a\ne b$ the entries $T_{a,a,b;\ell,m}$ and $T_{a,b,a;\ell,m}=T_{a,a,b;m,\ell}$ occupy \emph{distinct} coordinates of $T$ (weight $2$). Cauchy--Schwarz gives
+\[
+\|M^{(b)}_{\mathrm{sym}}\|_F^2 \;\le\; \left(1 + \frac{d-1}{2}\right)\!\left(\|T_{b,b,b}\|_F^2 + \sum_{a\in\{1..d\}\setminus\{b\}}\!\big(\|T_{a,a,b}\|_F^2+\|T_{a,b,a}\|_F^2\big)\right) \;=\; \frac{d+1}{2}\,E_b.
+\]
+\item If $b>d$: $T_{b,b,b}=0$, so all $d$ indices $a\in\{1..d\}$ have weight $2$, yielding $\|M^{(b)}_{\mathrm{sym}}\|_F^2 \le \frac{d}{2}E_b \le \frac{d+1}{2}E_b$.
+\end{itemize}
+Because the coordinate sets contributing to $E_1,\dots,E_n$ are pairwise disjoint in $T$, summing over $b$ yields
+\[
+w^*[A_{ij}^2]w \;\le\; \sum_{b=1}^n \|M^{(b)}_{\mathrm{sym}}\|_F^2 \;\le\; \frac{d+1}{2}\sum_{b=1}^n E_b \;\le\; \frac{\min(k,n)+1}{2}\,\|T\|_F^2.
+\]
+\emph{Matching lower bound.} Set $m=\min(k,n)$. If $m=1$, $X=e_1 e_1^\top$ directly gives $h_c(X)=(c-1)e_1 e_1^\top$, forcing $c\ge 1=\frac{1+1}{2}$. For $m\ge 2$, take rank-$1$ blocks ($r=1$) and choose $m$ rational vectors $x_1,\dots,x_m\in\mathbb{Q}^{m-1}$ with $x_1,\dots,x_{m-1}=e_1,\dots,e_{m-1}$ and $x_m=-(1,\dots,1)^\top$, so $\sum_{i=1}^m x_i=0$ and $G=\sum_{i=1}^m x_i x_i^\top = I_{m-1}+J_{m-1}$ is invertible with $G^{-1}=I_{m-1}-\frac{1}{m}J_{m-1}$. Setting $y_i=G^{-1}x_i$ gives $\sum_{i=1}^m y_i=0$ and $\sum_{i=1}^m y_i x_i^\top = I_{m-1}$. Embed $v_i=(1,\varepsilon x_i,0)\in\mathbb{Q}^n$ and $w_i=(\tfrac{2}{m},\varepsilon^{-1}y_i,0)\in\mathbb{Q}^n$ for $i=1,\dots,m$ (padding extra blocks with $0$). Direct summation yields $T_{1,1,1}=2$, $T_{a,a,1}=T_{a,1,a}=1$ ($2\le a\le m$), and all remaining entries $O(\varepsilon)$, so $M^{(1)}=2+(m-1)=m+1$, $M^{(b)}=O(\varepsilon)$ ($b\ge 2$), and $\|T\|_F^2=2(m+1)+O(\varepsilon^2)$. Hence $w^*[A_{ij}^2]w/\|T\|_F^2 = \frac{(m+1)^2+O(\varepsilon^2)}{2(m+1)+O(\varepsilon^2)}\to\frac{m+1}{2}$ as $\varepsilon\to 0$ (Lean Theorems~16--17; \texttt{C10}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_schur_weyl_cone_and_n2_exception.png}
+\vspace{-14pt}
+\caption{Exact Schur--Weyl NL-CP polyhedral cone of $F_{\alpha,\beta,\gamma,\delta}$. \textbf{(a)} At $(\gamma,\delta)=(2,0)$, Cayley--Hamilton eliminates facet $F_2$ ($\alpha-\beta\ge 0$) uniquely at $n=2$, creating the orange exceptional wedge containing $(\alpha,\beta)=(1,2)$ (\texttt{C03}). \textbf{(b)} Cross-sections in $(\gamma,\delta)$ at $(\alpha,\beta)=(1,0)$ shrink monotonically with $n$ while remaining tangent to the sharp canonical maps $h_{(n+1)/2}$ and $p_{(n-1)/2}$.}\label{fig:cone}
+\vspace{-6pt}
+\end{figure}
+
+\subsection{Universal $2$-Positivity of $\tr(X^2)$, Pauli Obstructions, and Shattering of Choi's $k=n$ Barrier}
+\emph{Step 1: Universal $2$-positivity of $\varphi(X)=\tr(X^2)$.} Let $M=\bigl(\begin{smallmatrix}A&B\\ B^*&C\end{smallmatrix}\bigr)\succeq 0$ with $A,B,C\in\Mn$. By Douglas's lemma, $B=A^{1/2} K C^{1/2}$ for a contraction $\|K\|\le 1$ ($0\preceq K K^*\preceq I_n$). Then:
+\begin{align}
+|\tr(B^2)| &= |\langle B^*, B\rangle_{\mathrm{HS}}| \;\le\; \|B\|_F^2 \;=\; \tr(B^* B) \;=\; \tr\big((K^* A K) C\big) \nonumber\\
+&\le\; \|K^* A K\|_F \|C\|_F \;\le\; \|A\|_F \|C\|_F \;=\; \sqrt{\tr(A^2)\,\tr(C^2)},\label{eq:tr2pos}
+\end{align}
+where $\|K^* A K\|_F^2 = \tr(K^* A (K K^*) A K)\le \tr(K^* A^2 K)=\tr(A (K K^*) A)\le \tr(A^2)=\|A\|_F^2$. Since $\tr(A^2),\tr(C^2)\ge 0$, \eqref{eq:tr2pos} proves $\bigl(\begin{smallmatrix}\tr(A^2)&\tr(B^2)\\ \overline{\tr(B^2)}&\tr(C^2)\end{smallmatrix}\bigr)\succeq 0$ unconditionally for every $n\ge 1$ (audited over 110 rational PSD blocks in \texttt{C09}).
+
+\emph{Step 2: Exact $3$-Pauli and $4$-Pauli obstructions.} Embed the four real orthogonal $2\times 2$ Pauli matrices $V_1=I_2$, $V_2=J=\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$, $V_3=Z=\bigl(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr)$, $V_4=X=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$ in the top-left $2\times 2$ block of $\Mn$ ($n\ge 2$), and form $M=[V_i V_j^\top]\succeq 0$. Direct multiplication gives $\tr(A_{ij})=2\delta_{ij}$, so $[(\tr A_{ij})^2]=4I_k$, whereas
+\[
+B_3 = [\tr(A_{ij}^2)]_{i,j=1}^3 = 2\begin{pmatrix}1&-1&1\\-1&1&1\\1&1&1\end{pmatrix}, \qquad
+B_4 = [\tr(A_{ij}^2)]_{i,j=1}^4 = 2\begin{pmatrix}1&-1&1&1\\-1&1&1&1\\1&1&1&-1\\1&1&-1&1\end{pmatrix}.
+\]
+For $k=3$, $u=(1,1,-1)^\top$ satisfies $B_3 u = -2u$, $u^\top B_3 u=-6<0$, $\det B_3=-32<0$, and $u^\top(4I_3)u=12$, breaking $3$-positivity of $\tr(X^2)$ and forcing $c_3^{\mathrm{sc}}(n)\ge\tfrac{1}{2}$. For $k=4$, $u=(1,1,-1,-1)^\top$ satisfies $B_4 u=-4u$, $u^\top B_4 u=-16$, and $u^\top(4I_4)u=16$, forcing $c\ge 1$ with \emph{zero epsilons} (Lean Theorems~11--12, 26; \texttt{C07--C08}). Since $C_S+C_H\succeq 0$, this yields $c_4^{\mathrm{sc}}(n)=c_\infty^{\mathrm{sc}}(n)=1$.
+
+\emph{Step 3: Unconditional $k=2$ bounds for $p_c(X)=c(\tr X)^2 I_n + X^2$.} By \eqref{eq:qS}--\eqref{eq:qH} and Step~1, every $2$-block PSD matrix $M$ and $w=(w_1,w_2)$ satisfies $\|T_{\mathrm{sym}}\|_F^2-\|T_{\mathrm{asym}}\|_F^2 = w^*[\tr(A_{ij}^2)I_n]w \ge 0$, whence $\|T_{\mathrm{asym}}\|_F^2 \le \tfrac{1}{2}\|T\|_F^2$ (Lean Theorem~15). On the other hand, repeating the $W_{\mathrm{span}}$ argument ($d\le\min(2,n)$) on $M^{(b)}_{\mathrm{asym}}$---and noting $(T_{b,b,b})_{\mathrm{asym}}=0$ because $T_{b,b,b;\ell,m}=T_{b,b,b;m,\ell}$---gives $\|M^{(b)}_{\mathrm{asym}}\|_F^2 \le \frac{d-1}{2}E_{b,\mathrm{asym}}$ for $b\le d$ and $\|M^{(b)}_{\mathrm{asym}}\|_F^2 \le \frac{d}{2}E_{b,\mathrm{asym}}$ for $b>d$ (which occurs only when $d<n$), so uniformly $\|M^{(b)}_{\mathrm{asym}}\|_F^2 \le \frac{\min(d,n-1)}{2}\,E_{b,\mathrm{asym}}$ with $\sum_b E_{b,\mathrm{asym}}\le \|T_{\mathrm{asym}}\|_F^2$. Combining both bounds yields
+\[
+-w^*[A_{ij}^2]w \;\le\; \sum_{b=1}^n \|M^{(b)}_{\mathrm{asym}}\|_F^2 \;\le\; \frac{\min(2,n-1)}{2}\|T_{\mathrm{asym}}\|_F^2 \;\le\; \frac{\min(2,n-1)}{4}\|T\|_F^2,
+\]
+proving $c_2^+(2)\le\tfrac{1}{4}$ and $c_2^+(n)\le\tfrac{1}{2}$ for all $n\ge 3$. For the matching lower bound $c_2^+(n)\ge\tfrac{1}{8}$ ($n\ge 2$), embed in the top-left $2\times 2$ block $V_1=\mathrm{diag}(\varepsilon,1)$, $V_2=\bigl(\begin{smallmatrix}0&\varepsilon\\ 1&0\end{smallmatrix}\bigr)$, $w_1=e_1$, $w_2=-e_1$ ($\varepsilon>0$). Then $A_{11}=A_{22}=\mathrm{diag}(\varepsilon^2,1)$, $A_{12}=A_{21}=\bigl(\begin{smallmatrix}0&\varepsilon\\ \varepsilon&0\end{smallmatrix}\bigr)$ ($\tr A_{12}=0$, $A_{12}^2=\varepsilon^2 I_2$), giving $w^*[(\tr A_{ij})^2 I_n]w = 2(1+\varepsilon^2)^2$ and $w^*[A_{ij}^2]w = 2\varepsilon^2(\varepsilon^2-1)$ (Lean Theorem~27). Hence the exact ratio is $\frac{\varepsilon^2(1-\varepsilon^2)}{(1+\varepsilon^2)^2}$, which satisfies $\tfrac{1}{8}-\frac{\varepsilon^2(1-\varepsilon^2)}{(1+\varepsilon^2)^2}=\frac{(3\varepsilon^2-1)^2}{8(1+\varepsilon^2)^2}\ge 0$ (Lean Theorem~13) and attains $\tfrac{1}{8}$ at $\varepsilon=1/\sqrt{3}$ (approached to $<10^{-6}$ over $\mathbb{Q}$ in \texttt{C11}, alongside an orthogonal-$W$ witness at $n=3$).
+
+\emph{Step 4: The $2n$-block zero-sum duplex construction (shattering $k=n$ and proving Theorem~\ref{thm:equiv}).} Fix any $n\ge 2$ and $\varepsilon>0$, and define $k=2n$ rank-$2$ blocks $(V_i,w_i)\in\mathbb{R}^{n\times 2}\times\mathbb{R}^n$ in two zero-sum groups of $n$:
+\begin{itemize}
+\item \textbf{Group A ($i=1,\dots,n$):} row $n$ of $V_i$ is $(1,0)$; for $1\le p\le n-1$, $w_p=e_p$ and row $p$ of $V_p$ is $(0,\varepsilon)$ (other rows $0$); for $i=n$, $w_n=-\sum_{p=1}^{n-1}e_p$ and rows $1,\dots,n-1$ of $V_n$ are $0$.
+\item \textbf{Group B ($i=n+1,\dots,2n$):} row $n$ of $V_i$ is $(0,1)$; for $1\le p\le n-1$, $w_{n+p}=e_p$ and row $p$ of $V_{n+p}$ is $(-\varepsilon,0)$ (other rows $0$); for $i=2n$, $w_{2n}=-\sum_{p=1}^{n-1}e_p$ and rows $1,\dots,n-1$ of $V_{2n}$ are $0$.
+\end{itemize}
+Because $\sum_{i=1}^n w_i=0$ and $\sum_{i=n+1}^{2n} w_i=0$, the entire $(n,n)$-block $T_{p,n,n}$ vanishes identically! For each $p\in\{1,\dots,n-1\}$, the only nonzero entries of $T$ are $T_{p,p,n}=\varepsilon\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$, $T_{p,n,p}=-T_{p,p,n}$, and $T_{p,p,p}=\varepsilon^2 I_2$. Thus:
+\begin{align*}
+w^*[(\tr A_{ij})^2 I_n]w &= 2(n-1)(2\varepsilon^2+\varepsilon^4), &
+w^*[\tr(A_{ij}^2)I_n]w &= 2(n-1)(-2\varepsilon^2+\varepsilon^4),\\
+w^*[(\tr A_{ij})A_{ij}]w &= 2(n-1)^2\varepsilon^2 + 2(n-1)\varepsilon^4, &
+w^*[A_{ij}^2]w &= -2(n-1)^2\varepsilon^2 + 2(n-1)\varepsilon^4.
+\end{align*}
+For $p_c(X)=c(\tr X)^2 I_n+X^2$, this gives the exact closed-form ratio
+\begin{equation}\label{eq:duplex}
+\frac{-w^*[A_{ij}^2]w}{w^*[(\tr A_{ij})^2 I_n]w} \;=\; \frac{(n-1)-\varepsilon^2}{2+\varepsilon^2} \;\xrightarrow{\;\varepsilon\to 0\;}\; \frac{n-1}{2}
+\end{equation}
+(Lean Theorems~18, 24; \texttt{C12}). At $n=2,\varepsilon=\tfrac{1}{2}$, scaling $V_i$ by $2$ (which scales the degree-$4$ forms by $2^4=16$) gives an integer $8\times 8$ rank-$2$ PSD block matrix with $\|T\|_F^2=18$, $w^*[A_{ij}^2]w=-6$, $w^*p_{1/4}^{(4)}(M)w=-\tfrac{3}{2}<0$, and ratio $\tfrac{1}{3}>\tfrac{1}{4}$, proving $p_{1/4}$ is $2$-positive yet fails $4$-positivity (Lean Theorems~19--20, directly summing all $16$ integer $2\times 2$ blocks).
+
+\begin{proof}[Completion of Proof of Theorem~\ref{thm:equiv}]
+(iv)$\Leftrightarrow$(iii) is Theorem~\ref{thm:schur}(b); (iii)$\Rightarrow$(i)$\Rightarrow$(ii) is immediate since $X\mapsto X\otimes X$ is NL-CP. For (ii)$\Rightarrow$(iv), suppose $F_{\alpha,\beta,\gamma,\delta}$ is $2n$-positive ($n\ge 2$). We test the four constructive witnesses (all having $k\le 2n$):
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Facet $F_1$ ($k=1\le 2n$):} $X=e_1 e_1^\top$, $w=e_n$ gives $w^* F(X) w = \alpha+\beta\ge 0$.
+\item \emph{Facet $F_2$ ($n\ge 3$, $k=4\le 2n$):} Embed the $4$-Pauli witness $(I,J,Z,X)$ in rows $\{1,2\}$ of $\mathbb{R}^n$ and set $w_i=u_i e_n$ with $u=(1,1,-1,-1)$. Since $w_i\perp\mathrm{span}\{e_1,e_2\}$, $w_i^* A_{ij} w_j=w_i^* A_{ij}^2 w_j=0$, leaving $w^* F^{(4)}(M) w = 16(\alpha-\beta)\ge 0$, i.e. $\alpha-\beta\ge 0$.
+\item \emph{Facet $F_3$ ($k=n\le 2n$):} On our rank-$1$ simplex witness ($T_{\mathrm{asym}}=0, M^{(b)}_{\mathrm{asym}}=0$), dividing $w^* F^{(n)}(M) w \ge 0$ by $2(n+1)$ and letting $\varepsilon\to 0$ forces $\alpha+\beta+\tfrac{n+1}{2}(\gamma+\delta)\ge 0$.
+\item \emph{Facet $F_4$ ($k=2n$):} On our $2n$-block zero-sum duplex, dividing $w^* F^{(2n)}(M)w\ge 0$ by $4(n-1)\varepsilon^2$ and letting $\varepsilon\to 0$ forces $\alpha-\beta+\tfrac{n-1}{2}(\gamma-\delta)\ge 0$.
+\end{enumerate}
+Hence (ii)$\Rightarrow$(iv), completing the equivalence with zero gap.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_pauli_and_duplex_convergence.png}
+\vspace{-14pt}
+\caption{\textbf{(a)} Exact $2n$-block zero-sum duplex ratio $R(n,\varepsilon)=\frac{(n-1)-\varepsilon^2}{2+\varepsilon^2}$ across $n=2,3,4,5$ (\texttt{C12}), highlighting the integer $n=2,\varepsilon=\tfrac{1}{2}$ shattering point ($\tfrac{1}{3}>\tfrac{1}{4}$). \textbf{(b)} Complete $k$-positivity hierarchy for the scalar polynomial map $c(\tr X)^2+\tr(X^2)$, with exact zero-epsilon $4$-Pauli saturation $c_4^{\mathrm{sc}}(n)=1$ (\texttt{C07--C09}).}\label{fig:duplex}
+\vspace{-6pt}
+\end{figure}
+
+\section{Formal Verification, Scope Separation, and Open Problems}
+
+\paragraph{Honest Scope Separation.}
+We separate three tiers of results cleanly: (1) \textbf{Unconditionally proved in full generality} (Theorems~\ref{thm:schur}--\ref{thm:dichotomy}): all analytic inequalities, all-$n$ Schur--Weyl projections, Noether gauge-averaging, $c_k^-(n)=(\min(k,n)+1)/2$, universal $2$-positivity of $\tr(X^2)$, Pauli-$3$/Pauli-$4$ obstructions, $2n$-duplex saturation, and the $4$-facet NL-CP equivalence; (2) \textbf{Mechanized in Lean 4.36.0 and certified in exact $\mathbb{Q}$}: \texttt{lean/NonlinearChoiAndo.lean} compiles with \texttt{-DwarningAsError=true} (\texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 grind}, 27 theorems audited via \texttt{\#print axioms}), and \texttt{verify\_nonlinear\_choi\_ando.py} (AST-audited zero-float pure stdlib, \texttt{C01--C16}, SHA-256 \texttt{MANIFEST.json}) plus 68 adversarial \texttt{pytest} checks verify all matrix identities, exact Sylvester $LDL^\top$ PSD factorizations, and witnesses for $n\le 5$; (3) \textbf{Numerical exploration only (not claimed proved)}: L-BFGS-B optimization yields lower bounds $c_3^+(2)\ge 0.2881269$ and $c_5^+(3)\ge 0.7325569$, strongly suggesting $k=2n$ is strictly minimal.
+
+\paragraph{Three Open Problems for the Research Cluster.}
+\begin{enumerate}[label=\textbf{OP\arabic*.}]
+\item \emph{Exact universal $k=2$ constant $c_2^+(n)=\tfrac{1}{8}$:} Prove unconditionally that $c_2^+(n)=\tfrac{1}{8}$ for all $n\ge 2$ over arbitrary complex $2$-block PSD matrices (and arbitrary $w_1,w_2\in\mathbb{C}^n$), closing the gap between our explicit witness ($c_2^+(n)\ge\tfrac{1}{8}$) and our unconditional upper bound ($\le\tfrac{1}{4}$ at $n=2$, $\le\tfrac{1}{2}$ at $n\ge 3$).
+\item \emph{Exact minimal saturation order $k^*(n)$ and $c_3^+(2)$:} Determine the exact algebraic value of $c_3^+(2)\approx 0.28812694$ and prove whether $k^*(n)=2n$ is the sharp minimal saturation order of $p_c$ for every $n\ge 2$ (beyond $n=2,3$).
+\item \emph{Higher-degree $\mathrm{U}(n)$-covariant polynomials and non-covariant separation:} Extend Theorem~\ref{thm:equiv} to degree $d\ge 3$ via $\mathbb{C}[S_d]$ Schur--Weyl projections (connecting to Schur-multiplier and Kubo--Ando bounds \cite{eriksson2026schur}), and decide whether there exists a \emph{non-covariant} quadratic map $f:\Mn\to\mathcal{M}_m(\mathbb{C})$ that is NL-CP while $C(\widetilde{f})\not\succeq 0$.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

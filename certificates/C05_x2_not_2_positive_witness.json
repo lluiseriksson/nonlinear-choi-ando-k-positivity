@@ -1,0 +1,9 @@
+{
+  "M_psd": true,
+  "M_rank": 2,
+  "X2_amplified_psd": false,
+  "certificate_id": "C05",
+  "title": "Exact 4x4 Integer Rank-2 PSD Counterexample: X -> X^2 Fails 2-Positivity",
+  "verified": true,
+  "w_quad_form": "-16"
+}

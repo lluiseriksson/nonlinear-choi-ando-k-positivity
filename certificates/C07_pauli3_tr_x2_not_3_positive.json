@@ -1,0 +1,12 @@
+{
+  "B3_psd": false,
+  "M_psd": true,
+  "M_rank": 2,
+  "certificate_id": "C07",
+  "det_B3": "-32",
+  "half_S3_plus_B3_psd": true,
+  "title": "Exact 3-Pauli Witness (I, J, Z): tr(X^2) Fails 3-Positivity (det = -32, Rayleigh = -2, c_3 >= 1/2)",
+  "u_B3_u": "-6",
+  "u_S3_u": "12",
+  "verified": true
+}

@@ -1,0 +1,64 @@
+{
+  "certificate_id": "C02",
+  "dimensions": {
+    "n=2": {
+      "expected_dims": [
+        "4",
+        "0",
+        "2",
+        "2"
+      ],
+      "idempotent": true,
+      "mutually_orthogonal": true,
+      "reconstructs_C_T_and_C_J": true,
+      "sector_dims": [
+        "4",
+        "0",
+        "2",
+        "2"
+      ],
+      "sum_to_identity": true,
+      "vasym0_zero_at_n2": true
+    },
+    "n=3": {
+      "expected_dims": [
+        "15",
+        "6",
+        "3",
+        "3"
+      ],
+      "idempotent": true,
+      "mutually_orthogonal": true,
+      "reconstructs_C_T_and_C_J": true,
+      "sector_dims": [
+        "15",
+        "6",
+        "3",
+        "3"
+      ],
+      "sum_to_identity": true,
+      "vasym0_zero_at_n2": false
+    },
+    "n=4": {
+      "expected_dims": [
+        "36",
+        "20",
+        "4",
+        "4"
+      ],
+      "idempotent": true,
+      "mutually_orthogonal": true,
+      "reconstructs_C_T_and_C_J": true,
+      "sector_dims": [
+        "36",
+        "20",
+        "4",
+        "4"
+      ],
+      "sum_to_identity": true,
+      "vasym0_zero_at_n2": false
+    }
+  },
+  "title": "Exact Orthogonal 4-Sector Schur-Weyl Projectors and Cayley-Hamilton n=2 Collapse",
+  "verified": true
+}

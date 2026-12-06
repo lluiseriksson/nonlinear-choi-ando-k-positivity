@@ -1,0 +1,31 @@
+{
+  "certificate_id": "C01",
+  "dimensions": {
+    "n=2": {
+      "C_S_eq_I_and_C_H_involutive": true,
+      "dim": 8,
+      "minpoly_C_J_annihilates": true,
+      "minpoly_C_T_annihilates": true,
+      "pairwise_commuting": true,
+      "traces_exact": true
+    },
+    "n=3": {
+      "C_S_eq_I_and_C_H_involutive": true,
+      "dim": 27,
+      "minpoly_C_J_annihilates": true,
+      "minpoly_C_T_annihilates": true,
+      "pairwise_commuting": true,
+      "traces_exact": true
+    },
+    "n=4": {
+      "C_S_eq_I_and_C_H_involutive": true,
+      "dim": 64,
+      "minpoly_C_J_annihilates": true,
+      "minpoly_C_T_annihilates": true,
+      "pairwise_commuting": true,
+      "traces_exact": true
+    }
+  },
+  "title": "Exact Commutation, Traces, and Minimal Polynomials of (C_S, C_H, C_T, C_J) for n=2,3,4",
+  "verified": true
+}

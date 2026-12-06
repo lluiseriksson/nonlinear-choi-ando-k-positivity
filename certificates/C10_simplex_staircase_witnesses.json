@@ -1,0 +1,55 @@
+{
+  "certificate_id": "C10",
+  "staircase_witnesses": [
+    {
+      "eps": "1/20",
+      "exact_limit": "3/2",
+      "gap_to_limit": "3/480002",
+      "k": 2,
+      "n": 2,
+      "ratio_J_over_S": "360000/240001"
+    },
+    {
+      "eps": "1/20",
+      "exact_limit": "3/2",
+      "gap_to_limit": "3/480002",
+      "k": 2,
+      "n": 3,
+      "ratio_J_over_S": "360000/240001"
+    },
+    {
+      "eps": "1/20",
+      "exact_limit": "2",
+      "gap_to_limit": "94/96047",
+      "k": 3,
+      "n": 3,
+      "ratio_J_over_S": "192000/96047"
+    },
+    {
+      "eps": "1/20",
+      "exact_limit": "3/2",
+      "gap_to_limit": "3/480002",
+      "k": 2,
+      "n": 4,
+      "ratio_J_over_S": "360000/240001"
+    },
+    {
+      "eps": "1/20",
+      "exact_limit": "2",
+      "gap_to_limit": "94/96047",
+      "k": 3,
+      "n": 4,
+      "ratio_J_over_S": "192000/96047"
+    },
+    {
+      "eps": "1/20",
+      "exact_limit": "5/2",
+      "gap_to_limit": "13545/6405418",
+      "k": 4,
+      "n": 4,
+      "ratio_J_over_S": "8000000/3202709"
+    }
+  ],
+  "title": "Exact-Q Simplex Tight-Frame Witnesses for c_k^-(n) = (min(k,n)+1)/2 Across n=2,3,4",
+  "verified": true
+}

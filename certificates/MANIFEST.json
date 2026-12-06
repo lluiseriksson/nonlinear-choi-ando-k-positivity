@@ -1,0 +1,104 @@
+{
+  "all_verified": true,
+  "certificates": [
+    {
+      "certificate_id": "C01",
+      "file": "C01_choi_commutation_minpoly.json",
+      "sha256": "a09c28554168f59e2e4aa124cc4991d82319943be360899788c9331efde87b64",
+      "verified": true
+    },
+    {
+      "certificate_id": "C02",
+      "file": "C02_schur_weyl_projectors_n2_collapse.json",
+      "sha256": "1c0ff2c7b91c682799f035dff718e463247ae3fb2589c0104efbdcbe0b97074f",
+      "verified": true
+    },
+    {
+      "certificate_id": "C03",
+      "file": "C03_n2_exceptional_nlcp_map.json",
+      "sha256": "41dee91e4f9176086753ee6e16def8032901824caca561c72e254c8cca62811e",
+      "verified": true
+    },
+    {
+      "certificate_id": "C04",
+      "file": "C04_noether_gauge_averaging.json",
+      "sha256": "eff976a84d219d31a694011e45f9f86ac91d10f6056896910e379ec0e50b4911",
+      "verified": true
+    },
+    {
+      "certificate_id": "C05",
+      "file": "C05_x2_not_2_positive_witness.json",
+      "sha256": "bec5cd9257b3f4a308a0a05b5fc8df76b8421434e554ba6adf95515530043e09",
+      "verified": true
+    },
+    {
+      "certificate_id": "C06",
+      "file": "C06_trX_X_plus_X2_sharp_jump.json",
+      "sha256": "b0f10c54f9da7b2d29e90e63330860d3d9cc6d9ba00e4fab2ce418b8c26b1d03",
+      "verified": true
+    },
+    {
+      "certificate_id": "C07",
+      "file": "C07_pauli3_tr_x2_not_3_positive.json",
+      "sha256": "563d497a724592e1be13966b6d0a2dd566b701389f65fd30e55bce0caac5a5ba",
+      "verified": true
+    },
+    {
+      "certificate_id": "C08",
+      "file": "C08_pauli4_tr_x2_zero_epsilon_sat.json",
+      "sha256": "e15305cc70c59727d4bd5772943018941f7687f68349f30d5a9637adea5e4740",
+      "verified": true
+    },
+    {
+      "certificate_id": "C09",
+      "file": "C09_tr_x2_universal_2pos_audit.json",
+      "sha256": "432758257d92061a7bf02e14e3d6bce2de88cb1a5949906775d1ea306b1de3da",
+      "verified": true
+    },
+    {
+      "certificate_id": "C10",
+      "file": "C10_simplex_staircase_witnesses.json",
+      "sha256": "827b3b98bf32b7203f891eefc5f0648712c71fca6089b4819aba3c3cddedbb7c",
+      "verified": true
+    },
+    {
+      "certificate_id": "C11",
+      "file": "C11_k2_collinear_orthogonal_one_eighth.json",
+      "sha256": "908b7d48937dc82035a98a7ad8d241ad21a5f2532e000aa2aec1179de349f025",
+      "verified": true
+    },
+    {
+      "certificate_id": "C12",
+      "file": "C12_duplex_2n_choi_barrier_shattering.json",
+      "sha256": "6faa6313b553d5d35fce1db83a58bd66f92feb103eeb472bd3413bdb81abd6e8",
+      "verified": true
+    },
+    {
+      "certificate_id": "C13",
+      "file": "C13_four_facet_nlcp_equivalence.json",
+      "sha256": "7118739fa24dba998e71c5ad31dee6911ae1abc6548894754578837c66764e6f",
+      "verified": true
+    },
+    {
+      "certificate_id": "C14",
+      "file": "C14_symmetric_tensor_linearization.json",
+      "sha256": "0570a325c506bb464f0981c771539cc63a35f5e8b6f25a53b4526a68ef0d7e2a",
+      "verified": true
+    },
+    {
+      "certificate_id": "C15",
+      "file": "C15_threshold_saturation_table_n2_to_8.json",
+      "sha256": "dae6ccd3175e29fd30a6d20ef410bebc6b8fcc95e890509fd2260667c77cf632",
+      "verified": true
+    },
+    {
+      "certificate_id": "C16",
+      "file": "C16_ast_zero_float_audit.json",
+      "sha256": "8e2bab2482d36b1b1ab52e08d38aaf82fa9f4c71523280ee6bd934d63cfe783f",
+      "verified": true
+    }
+  ],
+  "project": "nonlinear-choi-ando-k-positivity",
+  "schema": "airr-exact-q-manifest-v1",
+  "total_certificates": 16
+}

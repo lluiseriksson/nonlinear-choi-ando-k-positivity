@@ -1,0 +1,32 @@
+{
+  "certificate_id": "C11",
+  "collinear_n2": [
+    {
+      "eps": "1/2",
+      "gap_to_1_8": "1/200",
+      "ratio": "3/25"
+    },
+    {
+      "eps": "4/7",
+      "gap_to_1_8": "1/33800",
+      "ratio": "528/4225"
+    },
+    {
+      "eps": "15/26",
+      "gap_to_1_8": "1/6494408",
+      "ratio": "101475/811801"
+    },
+    {
+      "eps": "56/97",
+      "gap_to_1_8": "1/1259016200",
+      "ratio": "19672128/157377025"
+    }
+  ],
+  "orthogonal_n3": {
+    "eps": "56/97",
+    "gap_to_1_8": "1/1259016200",
+    "ratio": "19672128/157377025"
+  },
+  "title": "Exact-Q Collinear (n=2) and Orthogonal-W (n=3) Sharp Witnesses Approaching c_2^+(n) = 1/8",
+  "verified": true
+}

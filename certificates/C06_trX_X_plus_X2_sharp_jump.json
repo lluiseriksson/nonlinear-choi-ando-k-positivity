@@ -1,0 +1,69 @@
+{
+  "certificate_id": "C06",
+  "jump_witnesses": [
+    {
+      "X2_form": "-6",
+      "expected": "3/5",
+      "m": 2,
+      "ratio_minus_J_over_T": "3/5",
+      "trX_X_form": "10"
+    },
+    {
+      "X2_form": "-16",
+      "expected": "4/5",
+      "m": 3,
+      "ratio_minus_J_over_T": "4/5",
+      "trX_X_form": "20"
+    },
+    {
+      "X2_form": "-48",
+      "expected": "12/13",
+      "m": 5,
+      "ratio_minus_J_over_T": "12/13",
+      "trX_X_form": "52"
+    },
+    {
+      "X2_form": "-198",
+      "expected": "99/101",
+      "m": 10,
+      "ratio_minus_J_over_T": "99/101",
+      "trX_X_form": "202"
+    },
+    {
+      "X2_form": "-798",
+      "expected": "399/401",
+      "m": 20,
+      "ratio_minus_J_over_T": "399/401",
+      "trX_X_form": "802"
+    },
+    {
+      "X2_form": "-4998",
+      "expected": "2499/2501",
+      "m": 50,
+      "ratio_minus_J_over_T": "2499/2501",
+      "trX_X_form": "5002"
+    }
+  ],
+  "ldl_c_eq_1": {
+    "n=2": {
+      "C_T+C_J_psd": true,
+      "C_T-C_J_psd": true,
+      "rank_minus": 2,
+      "rank_plus": 2
+    },
+    "n=3": {
+      "C_T+C_J_psd": true,
+      "C_T-C_J_psd": true,
+      "rank_minus": 3,
+      "rank_plus": 3
+    },
+    "n=4": {
+      "C_T+C_J_psd": true,
+      "C_T-C_J_psd": true,
+      "rank_minus": 4,
+      "rank_plus": 4
+    }
+  },
+  "title": "Exact Discontinuous Jump c_2^+(n)=1 for c*tr(X)X + X^2 and Exact NL-CP LDL^T Certificates",
+  "verified": true
+}

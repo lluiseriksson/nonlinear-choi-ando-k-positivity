@@ -1,0 +1,11 @@
+{
+  "C_J_plus_K_psd": false,
+  "C_J_psd": false,
+  "average_recovers_C_J": true,
+  "certificate_id": "C04",
+  "four_choi_swap_even": true,
+  "perturbation_swap_odd": true,
+  "swap_involutive": true,
+  "title": "Noether Gauge-Averaging Certification: SWAP-Even Choi Matrices and Skew Perturbation Impossibility",
+  "verified": true
+}

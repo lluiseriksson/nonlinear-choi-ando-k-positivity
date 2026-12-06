@@ -1,0 +1,11 @@
+{
+  "M_psd": true,
+  "M_rank": 2,
+  "S4_plus_B4_psd": true,
+  "below_1_psd": false,
+  "certificate_id": "C08",
+  "title": "Exact 4-Pauli Zero-Epsilon Saturation Witness (I, J, Z, X): c_4^{sc}(n) = c_infty^{sc}(n) = 1",
+  "u_B4_u": "-16",
+  "u_S4_u": "16",
+  "verified": true
+}

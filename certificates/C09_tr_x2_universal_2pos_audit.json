@@ -1,0 +1,8 @@
+{
+  "certificate_id": "C09",
+  "exact_equality_hits": 2,
+  "tested_matrices": 110,
+  "title": "Exact-Q Audit of Universal 2-Positivity of tr(X^2) (det >= 0 Across 110 PSD Block Matrices)",
+  "verified": true,
+  "violations": 0
+}
