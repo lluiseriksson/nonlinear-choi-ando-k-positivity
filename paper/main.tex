@@ -142,12 +142,12 @@ where $P_{\mathrm{sym},+}=\sum_r \frac{\psi_r^+(\psi_r^+)^*}{2(n+1)}$ and $P_{\m
 \end{proof}
 
 \begin{lemma}[Master Tensor-Contraction Identity]\label{lem:master}
-Let $M=[A_{ij}]_{i,j=1}^k\in\mathcal{M}_k(\Mn)_+$ with Cholesky factorization $A_{ij}=V_i V_j^*$ ($V_i\in\mathbb{C}^{n\times r}$), and let $w=(w_1,\dots,w_k)\in(\mathbb{C}^n)^k$. Define the $5$-index tensor and its $n$ partial-trace $r\times r$ matrices
+Let $M=[A_{ij}]_{i,j=1}^k\in\mathcal{M}_k(\Mn)_+$ have rank-$r$ Gram factorization $A_{ij}=V_i V_j^*$ ($V_i\in\mathbb{C}^{n\times r}$), and let $w=(w_1,\dots,w_k)\in(\mathbb{C}^n)^k$. For all indices $p,a,b\in\{1,\dots,n\}$ and $\ell,m\in\{1,\dots,r\}$, define the $5$-index tensor and its $n$ partial-trace $r\times r$ matrices
 \begin{equation}\label{eq:Tdef}
 T_{p,a,b;\ell,m} \;:=\; \sum_{i=1}^k \overline{(w_i)_p}\,(V_i)_{a\ell}(V_i)_{bm}, \qquad
 M^{(b)}_{\ell,m} \;:=\; \sum_{a=1}^n T_{a,a,b;\ell,m} = \sum_{i=1}^k (V_i^\top \overline{w_i})_\ell (V_i)_{bm}.
 \end{equation}
-Decompose $T=T_{\mathrm{sym}}+T_{\mathrm{asym}}$ under $(\ell,m)\mapsto(m,\ell)$ (equivalently $(a,b)\mapsto(b,a)$, since $T_{p,a,b;\ell,m}=T_{p,b,a;m,\ell}$), and decompose $M^{(b)}=M^{(b)}_{\mathrm{sym}}+M^{(b)}_{\mathrm{asym}}$ into symmetric and skew-symmetric parts. Then identically:
+Decompose $T=T_{\mathrm{sym}}+T_{\mathrm{asym}}$ with $(T_{\mathrm{sym}})_{p,a,b;\ell,m}=\tfrac{1}{2}(T_{p,a,b;\ell,m}+T_{p,a,b;m,\ell})$ and $(T_{\mathrm{asym}})_{p,a,b;\ell,m}=\tfrac{1}{2}(T_{p,a,b;\ell,m}-T_{p,a,b;m,\ell})$ (equivalently symmetric/skew-symmetric in $(a,b)$, since $T_{p,a,b;\ell,m}=T_{p,b,a;m,\ell}$), and decompose $M^{(b)}=M^{(b)}_{\mathrm{sym}}+M^{(b)}_{\mathrm{asym}}$ into symmetric and skew-symmetric $r\times r$ parts. Then identically:
 \begin{align}
 w^*[(\tr A_{ij})^2 I_n]w &= \|T\|_F^2 = \|T_{\mathrm{sym}}\|_F^2 + \|T_{\mathrm{asym}}\|_F^2, \label{eq:qS}\\
 w^*[\tr(A_{ij}^2) I_n]w &= \|T_{\mathrm{sym}}\|_F^2 - \|T_{\mathrm{asym}}\|_F^2, \label{eq:qH}\\
@@ -157,15 +157,37 @@ w^*[A_{ij}^2]w &= \sum_{b=1}^n \big(\|M^{(b)}_{\mathrm{sym}}\|_F^2 - \|M^{(b)}_{
 \end{lemma}
 
 \begin{proof}
-Expanding $\tr(A_{ij})=\sum_{a,\ell}(V_i)_{a\ell}\overline{(V_j)_{a\ell}}$ gives $w^*[(\tr A_{ij})^2 I_n]w = \sum_{p,a,b,\ell,m}|T_{p,a,b;\ell,m}|^2=\|T\|_F^2$. Likewise, expanding $\tr(A_{ij}^2)=\sum_{a,b,\ell,m}(V_i)_{a\ell}\overline{(V_j)_{b\ell}}(V_i)_{bm}\overline{(V_j)_{am}}$ yields
-\[
-w^*[\tr(A_{ij}^2)I_n]w = \sum_{p,a,b,\ell,m} T_{p,a,b;\ell,m}\overline{T_{p,b,a;\ell,m}} = \sum_{p,a,b,\ell,m} T_{p,a,b;\ell,m}\overline{T_{p,a,b;m,\ell}} = \|T_{\mathrm{sym}}\|_F^2 - \|T_{\mathrm{asym}}\|_F^2.
-\]
-Similarly,
-\[
-w^*[A_{ij}^2]w = \sum_{i,j,a,b,c,\ell,m} \overline{(w_i)_a}(V_i)_{a\ell}\overline{(V_j)_{b\ell}}(V_i)_{bm}\overline{(V_j)_{cm}}(w_j)_c = \sum_{b,\ell,m} M^{(b)}_{\ell,m}\,\overline{M^{(b)}_{m,\ell}} = \sum_{b=1}^n \big(\|M^{(b)}_{\mathrm{sym}}\|_F^2-\|M^{(b)}_{\mathrm{asym}}\|_F^2\big),
-\]
-using $T_{c,b,c;\ell,m}=T_{c,c,b;m,\ell}$ so $\sum_c T_{c,b,c;\ell,m}=M^{(b)}_{m,\ell}$, while $w^*[(\tr A_{ij})A_{ij}]w=\sum_{b,\ell,m}|M^{(b)}_{\ell,m}|^2$.
+Throughout, $i,j$ range over $\{1,\dots,k\}$, $p,a,b,c$ over $\{1,\dots,n\}$, and $\ell,m$ over $\{1,\dots,r\}$. From $A_{ij}=V_i V_j^*$ we have $(A_{ij})_{ab}=\sum_{\ell}(V_i)_{a\ell}\overline{(V_j)_{b\ell}}$, so $\tr(A_{ij})=\sum_{a,\ell}(V_i)_{a\ell}\overline{(V_j)_{a\ell}}$. Swapping dummy factors $(V_i)_{a\ell}(V_i)_{bm}=(V_i)_{bm}(V_i)_{a\ell}$ directly gives the exact index symmetry $T_{p,a,b;\ell,m}=T_{p,b,a;m,\ell}$. For \eqref{eq:qS},
+\begin{align*}
+w^*[(\tr A_{ij})^2 I_n]w
+&= \sum_{i,j,p} \overline{(w_i)_p}(w_j)_p \Big(\sum_{a,\ell}(V_i)_{a\ell}\overline{(V_j)_{a\ell}}\Big)\Big(\sum_{b,m}(V_i)_{bm}\overline{(V_j)_{bm}}\Big) \\
+&= \sum_{p,a,b,\ell,m}\!\Big(\sum_i \overline{(w_i)_p}(V_i)_{a\ell}(V_i)_{bm}\Big)\overline{\Big(\sum_j \overline{(w_j)_p}(V_j)_{a\ell}(V_j)_{bm}\Big)}
+= \sum_{p,a,b,\ell,m} |T_{p,a,b;\ell,m}|^2 = \|T\|_F^2.
+\end{align*}
+Since $\langle T_{\mathrm{sym}},T_{\mathrm{asym}}\rangle=0$ under $(\ell,m)\mapsto(m,\ell)$, $\|T\|_F^2=\|T_{\mathrm{sym}}\|_F^2+\|T_{\mathrm{asym}}\|_F^2$. For \eqref{eq:qH}, expanding $\tr(A_{ij}^2)=\sum_{a,b}(A_{ij})_{ab}(A_{ij})_{ba}=\sum_{a,b,\ell,m}(V_i)_{a\ell}\overline{(V_j)_{b\ell}}(V_i)_{bm}\overline{(V_j)_{am}}$ and separating the $i$- and $j$-sums gives
+\begin{align*}
+w^*[\tr(A_{ij}^2)I_n]w
+&= \sum_{p,a,b,\ell,m}\!\Big(\sum_i \overline{(w_i)_p}(V_i)_{a\ell}(V_i)_{bm}\Big)\overline{\Big(\sum_j \overline{(w_j)_p}(V_j)_{b\ell}(V_j)_{am}\Big)} \\
+&= \sum_{p,a,b,\ell,m} T_{p,a,b;\ell,m}\overline{T_{p,b,a;\ell,m}}
+= \sum_{p,a,b,\ell,m} T_{p,a,b;\ell,m}\overline{T_{p,a,b;m,\ell}}
+= \|T_{\mathrm{sym}}\|_F^2 - \|T_{\mathrm{asym}}\|_F^2,
+\end{align*}
+where the penultimate step applies $T_{p,b,a;\ell,m}=T_{p,a,b;m,\ell}$. For \eqref{eq:qT},
+\begin{align*}
+w^*[(\tr A_{ij})A_{ij}]w
+&= \sum_{i,j,a,b,c,\ell,m} \overline{(w_i)_a}(V_i)_{a\ell}\overline{(V_j)_{c\ell}}(w_j)_c \cdot (V_i)_{bm}\overline{(V_j)_{bm}} \\
+&= \sum_{b,\ell,m}\!\Big(\sum_{a} T_{a,a,b;\ell,m}\Big)\overline{\Big(\sum_{c} T_{c,c,b;\ell,m}\Big)}
+= \sum_{b=1}^n \|M^{(b)}\|_F^2 = \sum_{b=1}^n \big(\|M^{(b)}_{\mathrm{sym}}\|_F^2+\|M^{(b)}_{\mathrm{asym}}\|_F^2\big).
+\end{align*}
+Finally, for \eqref{eq:qJ}, expanding $(A_{ij}^2)_{ac}=\sum_b(A_{ij})_{ab}(A_{ij})_{bc}=\sum_{b,\ell,m}(V_i)_{a\ell}\overline{(V_j)_{b\ell}}(V_i)_{bm}\overline{(V_j)_{cm}}$ gives
+\begin{align*}
+w^*[A_{ij}^2]w
+&= \sum_{b,\ell,m}\!\Big(\sum_{i,a}\overline{(w_i)_a}(V_i)_{a\ell}(V_i)_{bm}\Big)\overline{\Big(\sum_{j,c}\overline{(w_j)_c}(V_j)_{b\ell}(V_j)_{cm}\Big)} \\
+&= \sum_{b,\ell,m}\!\Big(\sum_{a} T_{a,a,b;\ell,m}\Big)\overline{\Big(\sum_{c} T_{c,b,c;\ell,m}\Big)}
+= \sum_{b,\ell,m} M^{(b)}_{\ell,m}\,\overline{M^{(b)}_{m,\ell}}
+= \sum_{b=1}^n \big(\|M^{(b)}_{\mathrm{sym}}\|_F^2-\|M^{(b)}_{\mathrm{asym}}\|_F^2\big),
+\end{align*}
+using $T_{c,b,c;\ell,m}=T_{c,c,b;m,\ell}$ so $\sum_{c=1}^n T_{c,b,c;\ell,m}=\sum_{c=1}^n T_{c,c,b;m,\ell}=M^{(b)}_{m,\ell}$.
 \end{proof}
 
 \begin{figure}[t]
@@ -183,7 +205,7 @@ By \eqref{eq:qT}--\eqref{eq:qJ}, for every $k,n\ge 1$,
 \[
 w^*\big(c(\tr X)X\pm X^2\big)^{(k)}(M)\,w \;=\; \sum_{b=1}^n \Big((c\pm 1)\|M^{(b)}_{\mathrm{sym}}\|_F^2 + (c\mp 1)\|M^{(b)}_{\mathrm{asym}}\|_F^2\Big),
 \]
-which is unconditionally $\ge 0$ for $c\ge 1$ (matching $C_T\pm C_J\succeq 0$). For $c(\tr X)X-X^2$, any rank-$1$ matrix $X=e_1 e_1^\top$ has $c(\tr X)X-X^2=(c-1)e_1 e_1^\top$, forcing $c\ge 1$ already at $k=1$. For $c(\tr X)X+X^2$, every $X\succeq 0$ gives $c(\tr X)X+X^2\succeq 0$ for all $c\ge 0$, whereas for any $c<0$ ($n\ge 2$) the PSD diagonal matrix $X=\mathrm{diag}(\varepsilon,1,0,\dots,0)$ has $(1,1)$-entry $\varepsilon\big(c+(c+1)\varepsilon\big)<0$ for sufficiently small $\varepsilon>0$, proving $c_1^+(n)=0$. Yet at $k=2,n=2$, taking $V_1=\mathrm{diag}(1,m)$, $V_2=\bigl(\begin{smallmatrix}0&1\\ m&0\end{smallmatrix}\bigr)$ ($m\in\mathbb{Z}_{\ge 2}$), $w_1=(1,0)^\top$, $w_2=(-1,0)^\top$ yields $A=C=\mathrm{diag}(1,m^2)$, $B=\bigl(\begin{smallmatrix}0&m\\ m&0\end{smallmatrix}\bigr)$, $\tr B=0$, $w^*[(\tr A_{ij})A_{ij}]w=2(m^2+1)$, and $w^*[A_{ij}^2]w=2-2m^2$ (Lean Theorems~9--10; \texttt{C05--C06}). At $m=3$, $w^*[A_{ij}^2]w=-16<0$ disproves $2$-positivity of $X\mapsto X^2$; letting $m\to\infty$ gives $\frac{m^2-1}{m^2+1}\to 1$, proving $c_2^+(n)=c_\infty^+(n)=1$.
+which is unconditionally $\ge 0$ for $c\ge 1$ (matching $C_T\pm C_J\succeq 0$). For $c(\tr X)X-X^2$, any rank-$1$ matrix $X=e_1 e_1^\top$ has $c(\tr X)X-X^2=(c-1)e_1 e_1^\top$, forcing $c\ge 1$ already at $k=1$. For $c(\tr X)X+X^2$, every $X\succeq 0$ gives $c(\tr X)X+X^2\succeq 0$ for all $c\ge 0$, whereas for any $c<0$ ($n\ge 2$) the PSD diagonal matrix $X=\mathrm{diag}(\varepsilon,1,0,\dots,0)$ has $(1,1)$-entry $\varepsilon\big(c+(c+1)\varepsilon\big)<0$ for sufficiently small $\varepsilon>0$, proving $c_1^+(n)=0$. Yet at $k=2$, embedding in the top-left $2\times 2$ block of $\Mn$ ($n\ge 2$) the rank-$2$ factors $V_1=\mathrm{diag}(1,m)$, $V_2=\bigl(\begin{smallmatrix}0&1\\ m&0\end{smallmatrix}\bigr)$ ($m\in\mathbb{Z}_{\ge 2}$) with $w_1=e_1$, $w_2=-e_1$ yields $A=C=\mathrm{diag}(1,m^2)\oplus 0$, $B=\bigl(\begin{smallmatrix}0&m\\ m&0\end{smallmatrix}\bigr)\oplus 0$, $\tr B=0$, $w^*[(\tr A_{ij})A_{ij}]w=2(m^2+1)$, and $w^*[A_{ij}^2]w=2-2m^2$ (Lean Theorems~9--10; \texttt{C05--C06}). At $m=3$, $w^*[A_{ij}^2]w=-16<0$ disproves $2$-positivity of $X\mapsto X^2$; letting $m\to\infty$ gives $\frac{m^2-1}{m^2+1}\to 1$, proving $c_2^+(n)=c_\infty^+(n)=1$ for all $n\ge 2$.
 
 \subsection{Exact $k$-Positivity Staircase $c_k^-(n) = (\min(k,n)+1)/2$ for $h_c(X) = c(\tr X)^2 I_n - X^2$}
 \emph{Upper bound.} Let $W_{\mathrm{span}}=\mathrm{span}\{w_1,\dots,w_k\}\subseteq\mathbb{C}^n$, of dimension $d=\dim W_{\mathrm{span}}\le\min(k,n)$. By $\mathrm{U}(n)$-covariance of $h_c$, rotate $\mathbb{C}^n$ so $W_{\mathrm{span}}\subseteq\mathrm{span}\{e_1,\dots,e_d\}$. Then $T_{p,a,b;\ell,m}=0$ whenever $p>d$, so $M^{(b)}_{\ell,m}=\sum_{a=1}^d T_{a,a,b;\ell,m}$. For fixed $b\in\{1,\dots,n\}$:
@@ -214,7 +236,7 @@ w^*[A_{ij}^2]w \;\le\; \sum_{b=1}^n \|M^{(b)}_{\mathrm{sym}}\|_F^2 \;\le\; \frac
 |\tr(B^2)| &= |\langle B^*, B\rangle_{\mathrm{HS}}| \;\le\; \|B\|_F^2 \;=\; \tr(B^* B) \;=\; \tr\big((K^* A K) C\big) \nonumber\\
 &\le\; \|K^* A K\|_F \|C\|_F \;\le\; \|A\|_F \|C\|_F \;=\; \sqrt{\tr(A^2)\,\tr(C^2)},\label{eq:tr2pos}
 \end{align}
-where $\|K^* A K\|_F^2 = \tr(K^* A (K K^*) A K)\le \tr(K^* A^2 K)=\tr(A (K K^*) A)\le \tr(A^2)=\|A\|_F^2$. Since $\tr(A^2),\tr(C^2)\ge 0$, \eqref{eq:tr2pos} proves $\bigl(\begin{smallmatrix}\tr(A^2)&\tr(B^2)\\ \overline{\tr(B^2)}&\tr(C^2)\end{smallmatrix}\bigr)\succeq 0$ unconditionally for every $n\ge 1$ (audited over 110 rational PSD blocks in \texttt{C09}).
+where $\|K^* A K\|_F^2 = \tr(K^* A (K K^*) A K)\le \tr(K^* A^2 K)=\tr(A (K K^*) A)\le \tr(A^2)=\|A\|_F^2$. Since $\tr(A^2),\tr(C^2)\ge 0$ and $\tr((B^*)^2)=\overline{\tr(B^2)}$, \eqref{eq:tr2pos} proves $\bigl(\begin{smallmatrix}\tr(A^2)&\tr(B^2)\\ \tr((B^*)^2)&\tr(C^2)\end{smallmatrix}\bigr)\succeq 0$ unconditionally for every $n\ge 1$ (audited over 110 rational PSD blocks in \texttt{C09}).
 
 \emph{Step 2: Exact $3$-Pauli and $4$-Pauli obstructions.} Embed the four real orthogonal $2\times 2$ Pauli matrices $V_1=I_2$, $V_2=J=\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$, $V_3=Z=\bigl(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr)$, $V_4=X=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$ in the top-left $2\times 2$ block of $\Mn$ ($n\ge 2$), and form $M=[V_i V_j^\top]\succeq 0$. Direct multiplication gives $\tr(A_{ij})=2\delta_{ij}$, so $[(\tr A_{ij})^2]=4I_k$, whereas
 \[
@@ -274,7 +296,7 @@ We separate three tiers of results cleanly: (1) \textbf{Unconditionally proved i
 \paragraph{Three Open Problems for the Research Cluster.}
 \begin{enumerate}[label=\textbf{OP\arabic*.}]
 \item \emph{Exact universal $k=2$ constant $c_2^+(n)=\tfrac{1}{8}$:} Prove unconditionally that $c_2^+(n)=\tfrac{1}{8}$ for all $n\ge 2$ over arbitrary complex $2$-block PSD matrices (and arbitrary $w_1,w_2\in\mathbb{C}^n$), closing the gap between our explicit witness ($c_2^+(n)\ge\tfrac{1}{8}$) and our unconditional upper bound ($\le\tfrac{1}{4}$ at $n=2$, $\le\tfrac{1}{2}$ at $n\ge 3$).
-\item \emph{Exact minimal saturation order $k^*(n)$ and $c_3^+(2)$:} Determine the exact algebraic value of $c_3^+(2)\approx 0.28812694$ and prove whether $k^*(n)=2n$ is the sharp minimal saturation order of $p_c$ for every $n\ge 2$ (beyond $n=2,3$).
+\item \emph{Exact minimal saturation order $k^*(n)$, $c_3^+(2)$, and $n\ge 3$ barrier shattering:} Determine the exact algebraic value of $c_3^+(2)\approx 0.28812694$, prove whether $c_n^+(n)<\frac{n-1}{2}$ holds for every $n\ge 3$ (extending our $n=2$ shattering of Choi's $k=n$ barrier), and determine whether $k^*(n)=2n$ is the sharp minimal saturation order of $p_c$ for every $n\ge 2$ (our theorems give $k^*(2)\in\{3,4\}$ and $k^*(n)\in\{3,\dots,2n\}$, while L-BFGS-B suggests $k^*(2)=4$ and $k^*(3)=6$).
 \item \emph{Higher-degree $\mathrm{U}(n)$-covariant polynomials and non-covariant separation:} Extend Theorem~\ref{thm:equiv} to degree $d\ge 3$ via $\mathbb{C}[S_d]$ Schur--Weyl projections (connecting to Schur-multiplier and Kubo--Ando bounds \cite{eriksson2026schur}), and decide whether there exists a \emph{non-covariant} quadratic map $f:\Mn\to\mathcal{M}_m(\mathbb{C})$ that is NL-CP while $C(\widetilde{f})\not\succeq 0$.
 \end{enumerate}
 
